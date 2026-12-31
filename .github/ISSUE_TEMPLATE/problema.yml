@@ -1,0 +1,38 @@
+name: Segnala un problema
+description: Hai provato il sito e qualcosa non funziona come previsto
+title: "Problema: "
+body:
+  - type: textarea
+    id: fatto
+    attributes:
+      label: Ho fatto…
+      description: I passi, uno per riga. Quale pagina, quale pulsante, quali numeri?
+    validations:
+      required: true
+  - type: textarea
+    id: atteso
+    attributes:
+      label: Mi aspettavo…
+    validations:
+      required: true
+  - type: textarea
+    id: invece
+    attributes:
+      label: Invece…
+    validations:
+      required: true
+  - type: textarea
+    id: errore
+    attributes:
+      label: Errore
+      description: "F12 → Console: copia il testo rosso, se c'è"
+  - type: dropdown
+    id: dove
+    attributes:
+      label: Dove l'hai provato?
+      options:
+        - Computer
+        - Telefono
+        - Tutti e due
+    validations:
+      required: true

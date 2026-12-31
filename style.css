@@ -1,0 +1,51 @@
+/* I colori del sito: cambiali qui e cambiano in tutta la pagina */
+:root {
+  --sfondo: #ffffff;
+  --testo: #1c1c1c;
+  --testo-leggero: #5a5f66;
+  --accento: #1f4bff;
+  --linea: #d9dce1;
+}
+
+* {
+  box-sizing: border-box; /* bordi e spazi interni contano nella larghezza */
+}
+
+body {
+  margin: 0;
+  background: var(--sfondo);
+  color: var(--testo);
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.6;
+}
+
+/* Testata, contenuto e fondo: stessa larghezza, al centro */
+.testata,
+main,
+.fondo {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 20px; /* spazio ai lati, utile sul telefono */
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3rem); /* più piccolo sul telefono, più grande sul PC */
+  line-height: 1.15;
+}
+
+a {
+  color: var(--accento);
+}
+
+/* Le immagini non escono mai dallo schermo */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.fondo {
+  border-top: 1px solid var(--linea);
+  color: var(--testo-leggero);
+  font-size: 0.9rem;
+}
