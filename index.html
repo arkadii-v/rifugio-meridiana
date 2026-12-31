@@ -49,6 +49,12 @@
     <!-- Requisito 1: i percorsi. I cartelli li crea script.js -->
     <section class="percorsi" id="percorsi">
       <h2>Da qui parti a&nbsp;piedi</h2>
+      <div class="filtri" id="filtri" role="group" aria-label="Filtra per difficoltà">
+        <button type="button" data-livello="tutti" aria-pressed="true">Tutti</button>
+        <button type="button" data-livello="facile" aria-pressed="false">Facile</button>
+        <button type="button" data-livello="medio" aria-pressed="false">Medio</button>
+        <button type="button" data-livello="difficile" aria-pressed="false">Difficile</button>
+      </div>
       <div class="palo" id="cartelli"></div>
       <p class="nota">Il tempo è andata e ritorno, i metri sono di salita. Percorsi inventati: non usarli per un’escursione vera.</p>
     </section>

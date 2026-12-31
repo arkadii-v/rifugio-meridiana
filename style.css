@@ -267,6 +267,27 @@ h1 {
   max-width: 9ch;
 }
 
+.filtri {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.filtri button {
+  padding: 9px 16px;
+  border: 2px solid var(--inchiostro);
+  background: #ffffff;
+  font-family: var(--cartello);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.filtri [aria-pressed="true"] {
+  background: var(--inchiostro);
+  color: #ffffff;
+}
+
 /* I cartelli sono fissati a un palo di legno */
 .palo {
   position: relative;

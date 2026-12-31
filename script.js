@@ -54,13 +54,26 @@ else if (adesso >= 20 && adesso < 22) scegliOra(2);
 else scegliOra(3);
 
 // ---------- Requisito 1: percorsi ----------
+let livello = 'tutti';
+
 function mostraPercorsi() {
-  trova('cartelli').innerHTML = percorsi.map((p) => `
+  const scelti = percorsi.filter((p) => livello === 'tutti' || p.livello === livello);
+  trova('cartelli').innerHTML = scelti.map((p) => `
     <div class="cartello">
       <span class="numero">${p.numero}</span>
       <span class="meta">${p.nome}<small>${p.livello}, ${p.salita} m</small></span>
       <span class="tempo">${durata(p.minuti)}</span>
     </div>`).join('');
 }
+
+// Clic su un filtro: segna il pulsante e aggiorna i cartelli
+const filtri = document.querySelectorAll('#filtri button');
+filtri.forEach((pulsante) => {
+  pulsante.addEventListener('click', () => {
+    livello = pulsante.dataset.livello;
+    filtri.forEach((f) => f.setAttribute('aria-pressed', f === pulsante));
+    mostraPercorsi();
+  });
+});
 
 mostraPercorsi();
