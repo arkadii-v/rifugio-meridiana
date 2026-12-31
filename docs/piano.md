@@ -32,15 +32,15 @@ Rami: `requisito-2`, `requisito-3`
 - [x] Requisito 2, richiesta A: giornata con ora di partenza e di ritorno
 - [x] Requisito 2, richiesta B: la giornata resta dopo il ricaricamento
 - [x] Requisito 3: meteo vero dalla finestra
-- [ ] Prova e pull request per ogni requisito
+- [x] Prova e pull request per ogni requisito
 
 ## Tappa 6 · Controllo e README
 Rami: `rifiniture`, `correzione-telefono`
 - [x] Rifiniture: la meridiana, dormire, lo zaino, la chiusura
 - [ ] Un compagno ha provato il sito e ha aperto una issue
-- [ ] Problema corretto, issue chiusa
-- [ ] README completo: schermata, link, crediti
+- [x] Problema corretto, issue chiusa
+- [x] README completo: schermata, link, crediti
 
 ## Tappa 7 · Presentazione
-- [ ] `presentazione.md` pronta
+- [x] `presentazione.md` pronta
 - [ ] Prova con un compagno, massimo 5 minuti
