@@ -36,7 +36,7 @@ Rami: `requisito-2`, `requisito-3`
 
 ## Tappa 6 · Controllo e README
 Rami: `rifiniture`, `correzione-telefono`
-- [ ] Rifiniture: la meridiana, dormire, lo zaino, la chiusura
+- [x] Rifiniture: la meridiana, dormire, lo zaino, la chiusura
 - [ ] Un compagno ha provato il sito e ha aperto una issue
 - [ ] Problema corretto, issue chiusa
 - [ ] README completo: schermata, link, crediti
