@@ -22,3 +22,10 @@ Da tre a cinque note brevi, scritte mentre lavori. Ti servono per la presentazio
 - **L'agente ha fatto:** con pochi percorsi andava bene. Con tutti i percorsi la pagina scriveva «Torni alle 24:05» e la barra usciva dalla linea.
 - **Ho controllato così:** ho provato il caso limite «tutti i percorsi insieme».
 - **Ho deciso io:** dopo mezzanotte l'orologio riparte da 0.
+
+## Nota 4 · Tappa 6
+
+- **Ho chiesto all'agente:** di guardare il sito su uno schermo da telefono.
+- **L'agente ha fatto:** ha visto che dopo «Aggiungi» non si capisce dove va il percorso: la giornata è più in basso.
+- **Ho controllato così:** vista telefono, 390 pixel.
+- **Ho deciso io:** un pulsante «Vedi la tua giornata» sotto i cartelli, in un ramo separato.

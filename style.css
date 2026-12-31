@@ -116,6 +116,15 @@ section {
   background: var(--sole);
 }
 
+.scuro {
+  background: var(--inchiostro);
+  color: #ffffff;
+}
+
+.scuro:hover {
+  color: var(--inchiostro);
+}
+
 /* ---------- La parte in alto ---------- */
 .apertura {
   position: relative;
