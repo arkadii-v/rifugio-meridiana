@@ -1,19 +1,21 @@
 # Brief: l'idea
 
-(Tappa 2. Scrivi al posto delle parentesi. L'esempio è il sito di un rifugio di montagna.)
-
 ## Che cosa costruisco
 
-(Il sito di un rifugio inventato nelle Dolomiti.)
+Il sito del «Rifugio Meridiana», un rifugio inventato nelle Dolomiti di Sesto. Lì cinque cime vere portano il nome di un'ora: Nove, Dieci, Undici, Dodici, Una.
 
 ## Per chi
 
-(Per chi dorme in rifugio e vuole scegliere una camminata per domani.)
+Per chi dorme in rifugio e la sera deve decidere che cosa fare domani.
 
 ## Perché
 
-(Per confrontare i percorsi e preparare la giornata in due minuti.)
+Per scegliere una camminata, vedere a che ora si torna e controllare il meteo, tutto in due minuti.
 
 ## Tipo di progetto
 
 Sito web: HTML, CSS e JavaScript, senza server.
+
+## L'idea in una frase
+
+La pagina è una giornata: comincia con la luce del mattino e finisce sotto le stelle.

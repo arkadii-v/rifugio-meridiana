@@ -1,52 +1,52 @@
 # Spec: che cosa deve fare il sito
 
-(Tappa 2. Scrivi al posto delle parentesi. L'esempio è il sito di un rifugio di montagna.)
-
 ## I tre requisiti
 
 Ogni requisito è una cosa che l'utente vede o fa. Si prova nel browser in 10 secondi.
 
 ### Requisito 1
 
-(La pagina mostra i percorsi con nome, tempo e difficoltà, e un filtro per difficoltà.)
+La pagina mostra cinque percorsi con nome, difficoltà, salita e tempo. Un filtro sceglie la difficoltà.
 
-**Pronto quando:** (clicco «Facile» e vedo solo i percorsi facili.)
+**Pronto quando:** clicco «Facile» e vedo due cartelli; clicco «Tutti» e ne vedo di nuovo cinque.
 
 ### Requisito 2
 
-(Aggiungo un percorso alla mia giornata e vedo il tempo totale.)
+Aggiungo i percorsi alla mia giornata e scelgo l'ora di partenza. La pagina calcola a che ora torno e mi avvisa se è già buio. La giornata resta dopo il ricaricamento.
 
-**Pronto quando:** (aggiungo due percorsi da 1 ora e da 2 ore: il totale è 3 ore.)
+**Pronto quando:** aggiungo «Lago dell'Ora Nona» e «Terrazza Mezzogiorno», partenza alle 8:00: leggo «torni alle 12:55». Ricarico la pagina: i due percorsi ci sono ancora.
 
 ### Requisito 3
 
-(Vedo il meteo di adesso al rifugio.)
+Vedo il meteo vero di adesso a 2.380 metri e quello di domani. La finestra mostra una vista che corrisponde al tempo.
 
-**Pronto quando:** (apro la pagina e leggo temperatura e vento; senza Internet leggo un messaggio chiaro.)
+**Pronto quando:** apro la pagina e leggo temperatura, vento e cielo. Senza Internet leggo «Il meteo non risponde» e il resto della pagina funziona.
 
 ## Dati
 
-Quali informazioni servono? Sono scritte nel codice, non in un database.
-
-- (Per ogni percorso: nome, tempo, difficoltà, salita in metri, una frase.)
+- I percorsi sono scritti in `script.js`: id, numero, nome, livello, minuti, metri di salita.
+- La giornata è un elenco di id, salvato solo nel browser (`localStorage`).
+- Il meteo arriva da Open-Meteo: gratuito per siti non commerciali, senza chiave API. Il link a Open-Meteo vicino ai dati è obbligatorio.
 
 ## Casi limite
 
-Che cosa succede in una situazione strana?
-
-- (La giornata è vuota: la pagina mostra un messaggio, non un errore.)
-- (Aggiungo due volte lo stesso percorso: resta uno solo.)
+- La giornata è vuota: la pagina spiega che cosa fare.
+- Il ritorno è dopo il tramonto (19:30): la pagina lo dice nel titolo.
+- Tutti i percorsi insieme: le barre non escono dalla linea del giorno.
+- La giornata salvata è rovinata: il sito parte da una giornata vuota.
+- Il servizio meteo non risponde: un messaggio, nessun errore a schermo.
 
 ## Non incluso
 
-Che cosa il sito non fa. Così il progetto resta piccolo.
-
-- (Nessun pagamento, nessun login, nessun dato personale.)
+- Nessuna prenotazione, nessuna vendita, nessun pagamento.
+- Nessun login, nessun modulo, nessun dato personale.
+- Nessuna mappa: i percorsi sono inventati e la pagina lo dice.
+- Nessuna libreria esterna.
 
 ## Controllo
 
-- [ ] Ogni requisito si vede o si prova nel browser
-- [ ] Una cosa sola per requisito
-- [ ] Niente login, database o chiavi API
+- [x] Ogni requisito si vede o si prova nel browser
+- [x] Una cosa sola per requisito
+- [x] Niente login, database o chiavi API
 - [ ] Letto da un compagno
 - [ ] Approvato dal docente
