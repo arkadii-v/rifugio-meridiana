@@ -16,10 +16,10 @@ Metti una `x` tra le parentesi quando una cosa è fatta: `- [x]`.
 
 ## Tappa 3 · Requisito 1
 Ramo: `requisito-1`
-- [ ] Richiesta A: metti in `img/` e `font/` foto e caratteri, e scrivi le fonti nei «Crediti»
-- [ ] Richiesta B: mostra i cinque percorsi come cartelli, con i dati in `script.js`
-- [ ] Richiesta C: aggiungi i filtri per difficoltà
-- [ ] Provato con «Pronto quando»
+- [x] Richiesta A: metti in `img/` e `font/` foto e caratteri, e scrivi le fonti nei «Crediti»
+- [x] Richiesta B: mostra i cinque percorsi come cartelli, con i dati in `script.js`
+- [x] Richiesta C: aggiungi i filtri per difficoltà
+- [x] Provato con «Pronto quando»
 - [ ] Pull request unita, `main` aggiornato sul PC
 
 ## Tappa 4 · Sito online
