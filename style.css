@@ -479,6 +479,104 @@ h1 {
   font-size: 1.1rem;
 }
 
+/* ---------- Il meteo dalla finestra ---------- */
+.meteo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: max(760px, 100svh);
+  overflow: hidden;
+  background: var(--legno);
+  color: #f7e9d8;
+}
+
+.finestra {
+  position: absolute;
+  top: 50%;
+  right: -4%;
+  height: 158%;
+  aspect-ratio: 2 / 3;
+  transform: translateY(-49.2%);
+}
+
+.cornice {
+  width: 100%;
+  height: 100%;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000000 14%);
+  mask-image: linear-gradient(90deg, transparent, #000000 14%);
+}
+
+/* La vista copre esattamente l'apertura nella foto della finestra */
+.vista {
+  position: absolute;
+  top: 25.1%;
+  right: 26.2%;
+  bottom: 27.3%;
+  left: 29.6%;
+  overflow: hidden;
+}
+
+.vista::after {
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 6px 34px #00000099;
+  content: "";
+}
+
+.meteo-testo {
+  position: relative;
+  width: min(46%, 600px);
+}
+
+.meteo h2 {
+  max-width: 10ch;
+}
+
+.meteo p {
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+}
+
+.meteo .gradi {
+  margin: 18px 0 10px;
+  font-size: clamp(5rem, 12vw, 10.5rem);
+  font-weight: 250;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+.gradi:empty {
+  display: none;
+}
+
+.meteo .fonte {
+  margin-top: 30px;
+  font-size: 1rem;
+}
+
+.fonte a {
+  color: inherit;
+}
+
+.tempi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 26px;
+  margin-top: 30px;
+}
+
+.tempi button {
+  padding: 10px 0 6px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+}
+
+.tempi [aria-pressed="true"] {
+  border-color: var(--sole);
+  color: var(--sole);
+}
+
 /* ---------- La parte in basso ---------- */
 .fondo {
   position: relative;
@@ -495,6 +593,13 @@ h1 {
 
 .fondo p:last-child {
   max-width: 56ch;
+}
+
+/* Finestra del browser stretta: la foto lascia spazio al testo */
+@media (max-width: 1000px) {
+  .finestra {
+    right: -26%;
+  }
 }
 
 /* ---------- Telefono ---------- */
@@ -605,6 +710,25 @@ h1 {
     grid-column: 1 / 3;
     height: 24px;
     margin: 8px 18px 0 0;
+  }
+
+  .meteo {
+    display: block;
+    padding-top: 0;
+  }
+
+  .finestra {
+    position: relative;
+    top: 0;
+    right: auto;
+    width: 175%;
+    height: auto;
+    margin: -34% 0 -38% -39%;
+    transform: none;
+  }
+
+  .meteo-testo {
+    width: 100%;
   }
 }
 

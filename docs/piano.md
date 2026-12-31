@@ -31,7 +31,7 @@ Ramo: `requisito-1`
 Rami: `requisito-2`, `requisito-3`
 - [x] Requisito 2, richiesta A: giornata con ora di partenza e di ritorno
 - [x] Requisito 2, richiesta B: la giornata resta dopo il ricaricamento
-- [ ] Requisito 3: meteo vero dalla finestra
+- [x] Requisito 3: meteo vero dalla finestra
 - [ ] Prova e pull request per ogni requisito
 
 ## Tappa 6 · Controllo e README

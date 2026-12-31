@@ -162,3 +162,48 @@ trova('partenza').addEventListener('input', mostraGiornata);
 
 mostraPercorsi();
 mostraGiornata();
+
+// ---------- Requisito 3: il meteo vero ----------
+// Open-Meteo è gratuito e non chiede una chiave. Il punto è vicino alle Tre Cime.
+const METEO = 'https://api.open-meteo.com/v1/forecast?latitude=46.62&longitude=12.30&elevation=2380'
+  + '&current=temperature_2m,weather_code,is_day,wind_speed_10m'
+  + '&daily=temperature_2m_min,temperature_2m_max,weather_code&timezone=Europe%2FRome&forecast_days=2';
+
+const viste = document.querySelectorAll('#vista img');
+const pulsantiTempo = document.querySelectorAll('#tempi button');
+pulsantiTempo.forEach((p, i) => p.addEventListener('click', () => mostraFoto(i, viste, pulsantiTempo)));
+
+// Il servizio manda un codice: qui diventa una parola e il numero di una vista
+function leggiCodice(codice) {
+  if (codice <= 1) return { parola: 'cielo sereno', vista: 0 };
+  if (codice <= 3) return { parola: 'nuvole', vista: 1 };
+  if (codice <= 48) return { parola: 'nebbia', vista: 1 };
+  if ((codice >= 71 && codice <= 77) || codice === 85 || codice === 86) return { parola: 'neve', vista: 2 };
+  if (codice >= 95) return { parola: 'temporale', vista: 1 };
+  return { parola: 'pioggia', vista: 1 };
+}
+
+// Trasforma -4.2 in «−4°»
+function gradi(numero) {
+  return String(Math.round(numero)).replace('-', '−') + '°';
+}
+
+async function mostraMeteo() {
+  try {
+    const risposta = await fetch(METEO);
+    if (!risposta.ok) throw new Error('Il servizio ha risposto ' + risposta.status);
+    const dati = await risposta.json();
+    const ora = leggiCodice(dati.current.weather_code);
+    const domani = leggiCodice(dati.daily.weather_code[1]);
+
+    trova('gradi').textContent = gradi(dati.current.temperature_2m);
+    trova('meteo-adesso').textContent = `A 2.380 metri: ${ora.parola}, vento a ${Math.round(dati.current.wind_speed_10m)} km/h.`;
+    trova('meteo-domani').textContent = `Domani: ${domani.parola}, da ${gradi(dati.daily.temperature_2m_min[1])} a ${gradi(dati.daily.temperature_2m_max[1])}.`;
+    mostraFoto(dati.current.is_day ? ora.vista : 3, viste, pulsantiTempo);
+  } catch (errore) {
+    trova('meteo-adesso').textContent = 'Il meteo non risponde. Controlla la connessione e ricarica la pagina.';
+  }
+}
+
+mostraFoto(0, viste, pulsantiTempo);
+mostraMeteo();

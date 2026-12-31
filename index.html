@@ -25,6 +25,7 @@
       <a class="nome" href="#inizio">Rifugio Meridiana</a>
       <a href="#percorsi">Percorsi</a>
       <a href="#giornata">Giornata</a>
+      <a href="#meteo">Meteo</a>
     </nav>
 
     <div class="apertura-testo">
@@ -70,6 +71,32 @@
       <div class="linea-ore" aria-hidden="true"><span>6</span><span>9</span><span>12</span><span>15</span><span>18</span><span>21</span><i></i></div>
       <ol class="programma" id="programma"></ol>
       <p id="giornata-nota"></p>
+    </section>
+
+    <!-- Requisito 3: il meteo vero, visto dalla finestra -->
+    <section class="meteo" id="meteo">
+      <div class="finestra">
+        <img class="cornice" src="img/finestra.webp" alt="Una finestra di legno aperta" loading="lazy">
+        <div class="vista" id="vista">
+          <img src="img/vista-mattina.webp" alt="Fuori dalla finestra: cielo sereno e un piccolo lago" loading="lazy">
+          <img src="img/vista-sera.webp" alt="Fuori dalla finestra: nuvole sulle Tre Cime" loading="lazy">
+          <img src="img/vista-neve.webp" alt="Fuori dalla finestra: neve" loading="lazy">
+          <img src="img/vista-notte.webp" alt="Fuori dalla finestra: notte e stelle" loading="lazy">
+        </div>
+      </div>
+      <div class="meteo-testo">
+        <h2>Che tempo fa lassù, adesso</h2>
+        <p class="gradi" id="gradi"></p>
+        <p id="meteo-adesso">Chiedo il meteo…</p>
+        <p id="meteo-domani"></p>
+        <div class="tempi" id="tempi" role="group" aria-label="Cambia la vista dalla finestra">
+          <button type="button">Sereno</button>
+          <button type="button">Nuvole</button>
+          <button type="button">Neve</button>
+          <button type="button">Notte</button>
+        </div>
+        <p class="fonte">Dati: <a href="https://open-meteo.com/">Open-Meteo.com</a></p>
+      </div>
     </section>
   </main>
 
