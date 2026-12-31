@@ -24,6 +24,7 @@
     <nav class="menu" aria-label="Menu principale">
       <a class="nome" href="#inizio">Rifugio Meridiana</a>
       <a href="#percorsi">Percorsi</a>
+      <a href="#giornata">Giornata</a>
     </nav>
 
     <div class="apertura-testo">
@@ -57,6 +58,18 @@
       </div>
       <div class="palo" id="cartelli"></div>
       <p class="nota">Il tempo è andata e ritorno, i metri sono di salita. Percorsi inventati: non usarli per un’escursione vera.</p>
+    </section>
+
+    <!-- Requisito 2: la giornata. Le righe le crea script.js -->
+    <section class="giornata" id="giornata">
+      <h2 id="giornata-titolo"></h2>
+      <p class="partenza">
+        <label for="partenza">Parto alle <output id="partenza-ora">8:00</output></label>
+        <input type="range" id="partenza" min="360" max="720" step="30" value="480">
+      </p>
+      <div class="linea-ore" aria-hidden="true"><span>6</span><span>9</span><span>12</span><span>15</span><span>18</span><span>21</span><i></i></div>
+      <ol class="programma" id="programma"></ol>
+      <p id="giornata-nota"></p>
     </section>
   </main>
 
