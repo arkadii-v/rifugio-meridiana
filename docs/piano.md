@@ -42,5 +42,5 @@ Rami: `rifiniture`, `correzione-telefono`
 - [ ] README completo: schermata, link, crediti
 
 ## Tappa 7 · Presentazione
-- [ ] `presentazione.md` pronta
+- [x] `presentazione.md` pronta
 - [ ] Prova con un compagno, massimo 5 minuti

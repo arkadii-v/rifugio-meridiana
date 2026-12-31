@@ -6,6 +6,8 @@
 
 Progetto di esempio di un corso. Il rifugio e i percorsi non esistono: non usarli per un'escursione vera. Le montagne delle foto sono vere.
 
+![Schermata del sito: le Tre Cime e la linea delle ore](img/schermata.webp)
+
 ## Che cosa fa
 
 - Mostra cinque percorsi su cartelli di montagna e li filtra per difficoltà
@@ -35,7 +37,7 @@ Apri il sito online, oppure scarica il progetto e apri `index.html` nel browser.
 
 ## Come ho lavorato con l'AI
 
-(Tappa 6)
+Un agente AI ha scritto quasi tutto il codice e la prima versione dei testi. Le scelte sono di una persona: l'idea, tre requisiti, nessuna prenotazione, nessuna libreria. La prima versione del sito, un negozio di caffè, funzionava ma non era abbastanza bella, quindi il progetto è ripartito da zero. Gli errori trovati sono nel [diario](docs/diario.md).
 
 ## Crediti
 
