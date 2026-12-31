@@ -1,51 +1,431 @@
-/* I colori del sito: cambiali qui e cambiano in tutta la pagina */
+/* I caratteri stanno nella cartella font/ */
+@font-face {
+  font-family: Geologica;
+  src: url("font/geologica.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  src: url("font/barlow-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  src: url("font/barlow-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* I colori seguono la luce del giorno, dal mattino alla notte */
 :root {
-  --sfondo: #ffffff;
-  --testo: #1c1c1c;
-  --testo-leggero: #5a5f66;
-  --accento: #1f4bff;
-  --linea: #d9dce1;
+  --inchiostro: #14202a;
+  --mattino: #dfe9ee;
+  --roccia: #ec9159;   /* il colore delle cime al tramonto */
+  --sera: #4b4a74;
+  --legno: #050102;    /* la stanza buia intorno alla finestra */
+  --notte: #10151c;
+  --sole: #ffd27a;
+  --segnavia: #c71c28; /* il rosso dei cartelli */
+  --bordo: clamp(20px, 5vw, 76px);
+  --cartello: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
 }
 
 * {
   box-sizing: border-box; /* bordi e spazi interni contano nella larghezza */
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
-  background: var(--sfondo);
-  color: var(--testo);
-  font-family: "Segoe UI", Arial, sans-serif;
-  line-height: 1.6;
+  background: var(--notte);
+  color: var(--inchiostro);
+  font-family: Geologica, "Segoe UI", sans-serif;
+  font-size: clamp(1rem, 0.35vw + 0.9rem, 1.2rem);
+  font-weight: 350;
+  line-height: 1.55;
 }
 
-/* Testata, contenuto e fondo: stessa larghezza, al centro */
-.testata,
-main,
-.fondo {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 24px 20px; /* spazio ai lati, utile sul telefono */
-}
-
-h1 {
+h1,
+h2,
+.grande {
   margin: 0;
-  font-size: clamp(2rem, 6vw, 3rem); /* più piccolo sul telefono, più grande sul PC */
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(2rem, 4.4vw, 3.9rem);
+}
+
+.grande {
+  font-size: clamp(1.7rem, 3.4vw, 3rem);
   line-height: 1.15;
 }
 
-a {
-  color: var(--accento);
+b,
+strong {
+  font-weight: 650;
 }
 
 /* Le immagini non escono mai dallo schermo */
 img {
+  display: block;
   max-width: 100%;
-  height: auto;
 }
 
+button,
+input {
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Si vede sempre dove si trova chi usa la tastiera */
+:focus-visible {
+  outline: 3px solid var(--sole);
+  outline-offset: 4px;
+}
+
+section {
+  padding: clamp(72px, 11vw, 150px) var(--bordo);
+}
+
+.pulsante {
+  display: inline-block;
+  padding: 13px 22px;
+  border-radius: 4px;
+  background: #ffffff;
+  color: var(--inchiostro);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pulsante:hover {
+  background: var(--sole);
+}
+
+/* ---------- La parte in alto ---------- */
+.apertura {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: max(640px, 100svh);
+  overflow: hidden;
+  color: #ffffff;
+}
+
+.apertura > * {
+  position: relative; /* il testo sta sopra le foto */
+}
+
+.ore-foto {
+  position: absolute;
+  inset: 0;
+}
+
+/* Le quattro foto sono una sopra l'altra: si vede solo quella «visibile» */
+.ore-foto img,
+.vista img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.1s ease;
+}
+
+.ore-foto .visibile,
+.vista .visibile {
+  opacity: 1;
+}
+
+.ore-foto img {
+  object-position: 38% 50%;
+}
+
+/* Una sfumatura scura rende leggibile il testo */
+.ore-foto::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#0a121c99, transparent 20%, transparent 48%, #070b11c4 78%, #070b11eb);
+  content: "";
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 32px;
+  padding: 26px var(--bordo) 0;
+}
+
+.menu a {
+  padding: 4px 0;
+  text-decoration: none;
+  color: inherit;
+}
+
+.menu a:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.menu .nome {
+  margin-right: auto;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.apertura-testo {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  margin-top: auto;
+  padding: 0 var(--bordo);
+}
+
+h1 {
+  max-width: 12ch;
+  font-size: clamp(2.3rem, 5vw, 4.6rem);
+  letter-spacing: -0.035em;
+}
+
+.ora-adesso {
+  width: min(24rem, 100%);
+}
+
+.ora-adesso h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.ora-adesso p {
+  min-height: 3.1em; /* il testo cambia, la pagina non si muove */
+  margin: 6px 0 14px;
+}
+
+/* La linea del giorno */
+.ore {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 34px var(--bordo) 26px;
+  border-top: 2px solid #ffffff66;
+}
+
+.ore button {
+  padding: 16px 0 6px;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.ore b {
+  margin-right: 8px;
+  font-size: 1.15rem;
+}
+
+.ore [aria-pressed="true"] {
+  color: var(--sole);
+}
+
+.sole {
+  position: absolute;
+  top: -11px;
+  left: calc(var(--ora, 0) * 25%); /* il numero arriva da script.js */
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--sole);
+  transition: left 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* ---------- Percorsi ---------- */
+.percorsi {
+  min-height: 100svh;
+  background:
+    linear-gradient(100deg, #eaf1f4eb, #eaf1f49e 36%, transparent 62%),
+    var(--mattino) url("img/sentiero.webp") 60% 40% / cover;
+}
+
+.percorsi h2 {
+  max-width: 9ch;
+}
+
+/* I cartelli sono fissati a un palo di legno */
+.palo {
+  position: relative;
+  width: min(700px, 100%);
+  min-height: 470px; /* con pochi cartelli la pagina non salta */
+  margin-top: 28px;
+  padding-top: 14px;
+  font-family: var(--cartello);
+}
+
+.palo::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 38px;
+  width: 20px;
+  background: linear-gradient(90deg, #5b4636, #a08468 35%, #6d5441);
+  content: "";
+}
+
+.cartello {
+  position: relative;
+  display: grid;
+  grid-template-columns: 64px 1fr auto 5.4rem;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  min-height: 76px;
+  margin-bottom: 12px;
+  padding: 6px 34px 6px 16px;
+  border: 0;
+  background: linear-gradient(90deg, #ffffff calc(100% - 128px), var(--segnavia) calc(100% - 128px));
+  clip-path: polygon(0 0, calc(100% - 36px) 0, 100% 50%, calc(100% - 36px) 100%, 0 100%);
+  text-align: left;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.numero {
+  display: grid;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--segnavia);
+  background: linear-gradient(var(--segnavia) 25%, #ffffff 25% 75%, var(--segnavia) 75%);
+  color: var(--inchiostro);
+  font-weight: 700;
+}
+
+.meta {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.meta small {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 400;
+}
+
+.tempo {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.nota {
+  width: fit-content;
+  max-width: 100%;
+  margin: 26px 0;
+  padding: 6px 12px;
+  background: #ffffffd9;
+}
+
+/* ---------- La parte in basso ---------- */
 .fondo {
-  border-top: 1px solid var(--linea);
-  color: var(--testo-leggero);
-  font-size: 0.9rem;
+  position: relative;
+  color: #ffffff;
+}
+
+.fondo div {
+  padding: clamp(56px, 8vw, 110px) var(--bordo);
+}
+
+.fondo .grande {
+  max-width: 14ch;
+}
+
+.fondo p:last-child {
+  max-width: 56ch;
+}
+
+/* ---------- Telefono ---------- */
+@media (max-width: 800px) {
+  .menu {
+    gap: 2px 22px;
+  }
+
+  .menu .nome {
+    width: 100%;
+  }
+
+  .ore-foto img {
+    height: 72%;
+  }
+
+  .ore-foto::after {
+    background: linear-gradient(#0a121c99, transparent 20%, transparent 34%, #070b11 66%);
+  }
+
+  .apertura-testo {
+    display: block;
+  }
+
+  .ora-adesso {
+    margin-top: 18px;
+  }
+
+  .ore b {
+    display: block;
+  }
+
+  .ore button {
+    font-size: 0.92rem;
+  }
+
+  .percorsi {
+    background:
+      linear-gradient(#eaf1f4b3, #eaf1f466),
+      var(--mattino) url("img/sentiero.webp") 60% 40% / cover;
+  }
+
+  .cartello {
+    grid-template-columns: 46px 1fr;
+    gap: 0 12px;
+    padding: 8px 100px 8px 10px;
+    background: linear-gradient(90deg, #ffffff calc(100% - 94px), var(--segnavia) calc(100% - 94px));
+  }
+
+  .meta {
+    font-size: 1.2rem;
+  }
+
+  .meta small {
+    font-size: 1rem;
+  }
+
+  .numero {
+    grid-row: 1 / 3;
+  }
+
+  .tempo {
+    grid-column: 2;
+    font-size: 1.05rem;
+  }
+}
+
+/* Chi non vuole animazioni non le vede */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
 }

@@ -4,32 +4,62 @@
   <!-- Impostazioni della pagina -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Il titolo si vede nella scheda del browser, la descrizione nei motori di ricerca -->
-  <title>Il mio progetto</title>
-  <meta name="description" content="Una frase che descrive il sito.">
+  <title>Rifugio Meridiana, Dolomiti di Sesto</title>
+  <meta name="description" content="Un rifugio inventato davanti a montagne vere: scegli un percorso, prepara la giornata, guarda il meteo.">
   <!-- La piccola icona nella scheda del browser -->
   <link rel="icon" href="img/icona.svg">
   <!-- Collega il file dello stile -->
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- La parte in alto: nome del sito e frase principale -->
-  <header class="testata">
-    <h1>Il mio progetto</h1>
-    <p>Una frase che dice che cosa fa il sito.</p>
+  <!-- La parte in alto: quattro foto della stessa montagna, una per ogni ora -->
+  <header class="apertura" id="inizio">
+    <div class="ore-foto" id="ore-foto">
+      <img src="img/ora-mattina.webp" alt="Le Tre Cime nella luce del mattino">
+      <img src="img/ora-tramonto.webp" alt="Le Tre Cime arancioni al tramonto">
+      <img src="img/ora-sera.webp" alt="Le Tre Cime dopo il tramonto">
+      <img src="img/ora-notte.webp" alt="Le Tre Cime sotto la Via Lattea">
+    </div>
+
+    <nav class="menu" aria-label="Menu principale">
+      <a class="nome" href="#inizio">Rifugio Meridiana</a>
+      <a href="#percorsi">Percorsi</a>
+    </nav>
+
+    <div class="apertura-testo">
+      <h1>Qui le montagne segnano l’ora</h1>
+      <div class="ora-adesso" aria-live="polite">
+        <h2 id="ora-titolo"></h2>
+        <p id="ora-frase"></p>
+        <a class="pulsante" href="#percorsi">Scegli un percorso</a>
+      </div>
+    </div>
+
+    <!-- La linea del giorno: script.js sposta il sole -->
+    <div class="ore" id="ore" role="group" aria-label="Scegli l’ora">
+      <button type="button"><b>8:00</b> Mattina</button>
+      <button type="button"><b>19:30</b> Tramonto</button>
+      <button type="button"><b>20:45</b> Sera</button>
+      <button type="button"><b>23:00</b> Notte</button>
+      <span class="sole"></span>
+    </div>
   </header>
 
-  <!-- Il contenuto principale -->
   <main>
-    <section>
-      <h2>La pagina funziona</h2>
-      <p>Qui costruisci il requisito 1.</p>
+    <!-- Requisito 1: i percorsi. I cartelli li crea script.js -->
+    <section class="percorsi" id="percorsi">
+      <h2>Da qui parti a&nbsp;piedi</h2>
+      <div class="palo" id="cartelli"></div>
+      <p class="nota">Il tempo è andata e ritorno, i metri sono di salita. Percorsi inventati: non usarli per un’escursione vera.</p>
     </section>
   </main>
 
   <!-- La parte in basso -->
   <footer class="fondo">
-    <p>Progetto didattico. Crediti di foto e icone nel README.</p>
+    <div>
+      <p class="grande">Il rifugio non esiste. Le montagne sì.</p>
+      <p>Progetto didattico: nessuna prenotazione, nessuna vendita, nessun dato raccolto. Le foto sono di autori di Unsplash: i nomi sono nel README.</p>
+    </div>
   </footer>
 
   <!-- Collega il file del comportamento (sempre alla fine) -->
