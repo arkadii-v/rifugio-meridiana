@@ -80,7 +80,18 @@ filtri.forEach((pulsante) => {
 // ---------- Requisito 2: la giornata ----------
 const PAUSA = 30; // minuti di pausa dopo ogni percorso
 const TRAMONTO = 19 * 60 + 30;
-let giornata = []; // gli id dei percorsi scelti, in ordine
+let giornata = leggiGiornata(); // gli id dei percorsi scelti, in ordine
+
+// Legge la giornata salvata nel browser. Se manca o è rovinata, parte vuota
+function leggiGiornata() {
+  try {
+    const salvata = JSON.parse(localStorage.getItem('giornata')) || [];
+    return salvata.filter((id) => percorsi.some((p) => p.id === id));
+  } catch (errore) {
+    console.warn('Giornata salvata non leggibile: parto da una giornata vuota.');
+    return [];
+  }
+}
 
 // Trasforma 495 minuti in «8:15». Dopo mezzanotte riparte da 0
 function orologio(minuti) {
@@ -126,6 +137,11 @@ function mostraGiornata() {
 function cambia(id) {
   if (giornata.includes(id)) giornata = giornata.filter((x) => x !== id);
   else giornata.push(id);
+  try {
+    localStorage.setItem('giornata', JSON.stringify(giornata));
+  } catch (errore) {
+    console.warn('Il browser non permette di salvare la giornata.');
+  }
   mostraPercorsi();
   mostraGiornata();
 }
