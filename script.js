@@ -59,11 +59,12 @@ let livello = 'tutti';
 function mostraPercorsi() {
   const scelti = percorsi.filter((p) => livello === 'tutti' || p.livello === livello);
   trova('cartelli').innerHTML = scelti.map((p) => `
-    <div class="cartello">
+    <button type="button" class="cartello" data-id="${p.id}" aria-pressed="${giornata.includes(p.id)}">
       <span class="numero">${p.numero}</span>
       <span class="meta">${p.nome}<small>${p.livello}, ${p.salita} m</small></span>
       <span class="tempo">${durata(p.minuti)}</span>
-    </div>`).join('');
+      <span class="azione">${giornata.includes(p.id) ? 'Togli' : 'Aggiungi'}</span>
+    </button>`).join('');
 }
 
 // Clic su un filtro: segna il pulsante e aggiorna i cartelli
@@ -76,4 +77,72 @@ filtri.forEach((pulsante) => {
   });
 });
 
+// ---------- Requisito 2: la giornata ----------
+const PAUSA = 30; // minuti di pausa dopo ogni percorso
+const TRAMONTO = 19 * 60 + 30;
+let giornata = []; // gli id dei percorsi scelti, in ordine
+
+// Trasforma 495 minuti in «8:15». Dopo mezzanotte riparte da 0
+function orologio(minuti) {
+  return `${Math.floor(minuti / 60) % 24}:${String(minuti % 60).padStart(2, '0')}`;
+}
+
+function mostraGiornata() {
+  const partenza = Number(trova('partenza').value);
+  let ora = partenza;
+
+  // Ogni percorso comincia quando finisce la pausa di quello prima
+  const righe = giornata.map((id) => {
+    const p = percorsi.find((x) => x.id === id);
+    const inizio = ora;
+    const fine = inizio + p.minuti;
+    ora = fine + PAUSA;
+    return `
+      <li>
+        <span class="orario">${orologio(inizio)}–${orologio(fine)}</span>
+        <b>${p.nome}</b>
+        <span class="binario"><span class="barra" style="--inizio: ${inizio}; --minuti: ${p.minuti}"></span></span>
+        <button type="button" data-id="${id}" aria-label="Togli ${p.nome}">Togli</button>
+      </li>`;
+  });
+
+  const rientro = ora - PAUSA;
+  trova('partenza-ora').textContent = orologio(partenza);
+  trova('programma').innerHTML = righe.join('');
+
+  if (giornata.length === 0) {
+    trova('giornata-titolo').textContent = 'La tua giornata è ancora libera';
+    trova('giornata-nota').textContent = 'Clicca un cartello qui sopra: il percorso appare in questa linea del giorno.';
+  } else if (rientro > TRAMONTO) {
+    trova('giornata-titolo').textContent = `Torni alle ${orologio(rientro)}, con il buio`;
+    trova('giornata-nota').textContent = 'A settembre il sole tramonta alle 19:30. Parti prima, oppure togli un percorso.';
+  } else {
+    trova('giornata-titolo').textContent = `Parti alle ${orologio(partenza)}, torni alle ${orologio(rientro)}`;
+    trova('giornata-nota').textContent = 'Tra un percorso e l’altro ci sono 30 minuti di pausa. Il sole sulla linea segna il tramonto.';
+  }
+}
+
+// Aggiunge un percorso, oppure lo toglie se c'è già
+function cambia(id) {
+  if (giornata.includes(id)) giornata = giornata.filter((x) => x !== id);
+  else giornata.push(id);
+  mostraPercorsi();
+  mostraGiornata();
+}
+
+trova('cartelli').addEventListener('click', (evento) => {
+  const cartello = evento.target.closest('[data-id]');
+  if (!cartello) return;
+  cambia(cartello.dataset.id);
+  // La lista è nuova: riporta il fuoco sullo stesso cartello, per chi usa la tastiera
+  document.querySelector(`#cartelli [data-id="${cartello.dataset.id}"]`).focus();
+});
+
+trova('programma').addEventListener('click', (evento) => {
+  if (evento.target.dataset.id) cambia(evento.target.dataset.id);
+});
+
+trova('partenza').addEventListener('input', mostraGiornata);
+
 mostraPercorsi();
+mostraGiornata();

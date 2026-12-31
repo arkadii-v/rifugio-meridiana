@@ -325,6 +325,29 @@ h1 {
   transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+.cartello:hover,
+.cartello:focus-visible,
+.cartello[aria-pressed="true"] {
+  transform: translateX(16px);
+}
+
+.cartello:focus-visible .meta {
+  text-decoration: underline;
+}
+
+/* Un cartello già scelto diventa scuro */
+.cartello[aria-pressed="true"] {
+  background: linear-gradient(90deg, var(--inchiostro) calc(100% - 128px), var(--segnavia) calc(100% - 128px));
+  color: #ffffff;
+}
+
+.azione {
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-align: center;
+}
+
 .numero {
   display: grid;
   height: 44px;
@@ -358,6 +381,102 @@ h1 {
   margin: 26px 0;
   padding: 6px 12px;
   background: #ffffffd9;
+}
+
+/* ---------- La giornata ---------- */
+.giornata {
+  background: var(--roccia);
+}
+
+.giornata h2 {
+  max-width: 18ch;
+}
+
+.partenza {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  margin: 36px 0 48px;
+  font-size: 1.15rem;
+}
+
+.partenza output {
+  font-weight: 650;
+}
+
+.partenza input {
+  width: min(340px, 100%);
+  height: 32px;
+  accent-color: var(--inchiostro);
+}
+
+/* La linea va dalle 6:00 alle 21:00: sono 900 minuti */
+.linea-ore {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr) 0;
+  position: relative;
+  margin-left: 380px;
+  margin-right: 90px;
+  font-weight: 600;
+}
+
+/* Il sole sulla linea: tramonto alle 19:30, cioè 810 minuti dopo le 6:00 */
+.linea-ore i {
+  position: absolute;
+  bottom: -13px;
+  left: calc(90% - 13px);
+  width: 26px;
+  height: 26px;
+  border: 3px solid var(--inchiostro);
+  border-radius: 50%;
+  background: var(--sole);
+}
+
+.programma {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.programma li {
+  display: grid;
+  grid-template-columns: 130px 230px 1fr 70px;
+  align-items: center;
+  column-gap: 10px;
+  min-height: 84px;
+  border-top: 1px solid #14202a59;
+}
+
+.binario {
+  position: relative;
+  overflow: hidden; /* una barra troppo lunga non esce dalla linea */
+  height: 48px;
+  background: repeating-linear-gradient(90deg, #14202a4d 0 1px, transparent 1px 20%);
+}
+
+.barra {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc((var(--inizio) - 360) / 900 * 100%);
+  width: calc(var(--minuti) / 900 * 100%);
+  background: var(--inchiostro);
+}
+
+.programma button {
+  min-height: 44px;
+  border: 0;
+  background: none;
+  text-align: right;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+#giornata-nota {
+  max-width: 60ch;
+  margin: 28px 0 0;
+  font-size: 1.1rem;
 }
 
 /* ---------- La parte in basso ---------- */
@@ -440,6 +559,52 @@ h1 {
   .tempo {
     grid-column: 2;
     font-size: 1.05rem;
+  }
+
+  .cartello[aria-pressed="true"] {
+    background: linear-gradient(90deg, var(--inchiostro) calc(100% - 94px), var(--segnavia) calc(100% - 94px));
+  }
+
+  .cartello:hover,
+  .cartello:focus-visible,
+  .cartello[aria-pressed="true"] {
+    transform: none;
+  }
+
+  .azione {
+    position: absolute;
+    right: 20px;
+    width: 72px;
+    font-size: 1rem;
+  }
+
+  .linea-ore {
+    margin: 0 18px 0 0;
+  }
+
+  .programma li {
+    grid-template-columns: 1fr auto;
+    padding: 10px 0 14px;
+  }
+
+  .programma b {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .orario {
+    grid-column: 1;
+  }
+
+  .programma button {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+
+  .binario {
+    grid-column: 1 / 3;
+    height: 24px;
+    margin: 8px 18px 0 0;
   }
 }
 

@@ -15,3 +15,10 @@ Da tre a cinque note brevi, scritte mentre lavori. Ti servono per la presentazio
 - **L'agente ha fatto:** ha trovato quattro foto di quattro autori e le ha allineate. Quando cambio l'ora, la montagna resta ferma.
 - **Ho controllato così:** ho cambiato l'ora più volte e ho guardato la cima.
 - **Ho deciso io:** questa è l'immagine principale del sito. Tutto il resto è più semplice.
+
+## Nota 3 · Tappa 5
+
+- **Ho chiesto all'agente:** la giornata con l'ora di ritorno.
+- **L'agente ha fatto:** con pochi percorsi andava bene. Con tutti i percorsi la pagina scriveva «Torni alle 24:05» e la barra usciva dalla linea.
+- **Ho controllato così:** ho provato il caso limite «tutti i percorsi insieme».
+- **Ho deciso io:** dopo mezzanotte l'orologio riparte da 0.
