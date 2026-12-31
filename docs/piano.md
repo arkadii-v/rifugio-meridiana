@@ -5,9 +5,9 @@ Come si fa ogni tappa? Leggi [guida.md](guida.md).
 Metti una `x` tra le parentesi quando una cosa è fatta: `- [x]`.
 
 ## Tappa 1 · Idea e repository
-- [ ] Email nascosta su GitHub (Settings → Emails)
-- [ ] Repository pubblico creato dal modello
-- [ ] Clonato sul PC, primo commit
+- [x] Email nascosta su GitHub (Settings → Emails)
+- [x] Repository pubblico creato dal modello
+- [x] Clonato sul PC, primo commit
 
 ## Tappa 2 · Documentazione
 - [x] `brief.md` e `spec.md` scritti
