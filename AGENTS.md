@@ -10,4 +10,4 @@ Fai solo quello che ti chiedo adesso, non i requisiti successivi.
 5. Scrivi codice semplice, con brevi commenti in italiano che un principiante può capire.
 6. Se non sei sicuro di come fare qualcosa, chiedi: non indovinare. Non inventare link a immagini o librerie.
 7. Non scrivere mai chiavi API, password o dati personali in nessun file.
-8. (La tua regola: scrivila qui nella tappa 2. Breve, precisa, controllabile.)
+8. Ogni foto nuova ha un testo alternativo in italiano e una riga nei «Crediti» del README.

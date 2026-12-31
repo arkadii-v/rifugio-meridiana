@@ -10,15 +10,15 @@ Metti una `x` tra le parentesi quando una cosa è fatta: `- [x]`.
 - [ ] Clonato sul PC, primo commit
 
 ## Tappa 2 · Documentazione
-- [ ] `brief.md` e `spec.md` scritti e approvati
-- [ ] La mia regola 8 in `AGENTS.md`
-- [ ] Le richieste del requisito 1, qui sotto
+- [x] `brief.md` e `spec.md` scritti
+- [x] La mia regola 8 in `AGENTS.md`
+- [x] Le richieste del requisito 1, qui sotto
 
 ## Tappa 3 · Requisito 1
 Ramo: `requisito-1`
-- [ ] Richiesta A: (…)
-- [ ] Richiesta B: (…)
-- [ ] Richiesta C: (…)
+- [ ] Richiesta A: metti in `img/` e `font/` foto e caratteri, e scrivi le fonti nei «Crediti»
+- [ ] Richiesta B: mostra i cinque percorsi come cartelli, con i dati in `script.js`
+- [ ] Richiesta C: aggiungi i filtri per difficoltà
 - [ ] Provato con «Pronto quando»
 - [ ] Pull request unita, `main` aggiornato sul PC
 
@@ -29,10 +29,14 @@ Ramo: `requisito-1`
 
 ## Tappa 5 · Requisiti 2 e 3
 Rami: `requisito-2`, `requisito-3`
-- [ ] Requisito 2: richieste, prova, pull request
-- [ ] Requisito 3: richieste, prova, pull request
+- [ ] Requisito 2, richiesta A: giornata con ora di partenza e di ritorno
+- [ ] Requisito 2, richiesta B: la giornata resta dopo il ricaricamento
+- [ ] Requisito 3: meteo vero dalla finestra
+- [ ] Prova e pull request per ogni requisito
 
 ## Tappa 6 · Controllo e README
+Rami: `rifiniture`, `correzione-telefono`
+- [ ] Rifiniture: la meridiana, dormire, lo zaino, la chiusura
 - [ ] Un compagno ha provato il sito e ha aperto una issue
 - [ ] Problema corretto, issue chiusa
 - [ ] README completo: schermata, link, crediti
