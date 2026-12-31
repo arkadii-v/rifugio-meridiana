@@ -2,7 +2,7 @@
 
 > Il sito di un rifugio inventato nelle Dolomiti: scegli un percorso, prepara la giornata, guarda il meteo vero.
 
-**Sito online:** (tappa 4: qui metti il link)
+**Sito online:** <https://arkadii-v.github.io/rifugio-meridiana/>
 
 Progetto di esempio di un corso. Il rifugio e i percorsi non esistono: non usarli per un'escursione vera. Le montagne delle foto sono vere.
 

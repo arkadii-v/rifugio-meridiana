@@ -20,11 +20,11 @@ Ramo: `requisito-1`
 - [x] Richiesta B: mostra i cinque percorsi come cartelli, con i dati in `script.js`
 - [x] Richiesta C: aggiungi i filtri per difficoltà
 - [x] Provato con «Pronto quando»
-- [ ] Pull request unita, `main` aggiornato sul PC
+- [x] Pull request unita, `main` aggiornato sul PC
 
 ## Tappa 4 · Sito online
-- [ ] Controllo di sicurezza: niente chiavi, password o dati personali
-- [ ] GitHub Pages attivo, link nel README
+- [x] Controllo di sicurezza: niente chiavi, password o dati personali
+- [x] GitHub Pages attivo, link nel README
 - [ ] Provato sul telefono
 
 ## Tappa 5 · Requisiti 2 e 3
